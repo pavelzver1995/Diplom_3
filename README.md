@@ -1,0 +1,87 @@
+## Дипломный проект. Задание 3: Автотесты для UI
+
+### Студент: Тартынский Павел
+
+## Когорта: 23
+
+### Автотесты для сервиса Stellar Burgers
+Проект реализован по паттерну Page Object.
+
+Каждая страница сайта имеет свой класс с методами и локаторами.
+
+Протестировано в Google Chrome и Mozilla Firefox.
+
+## Ссылки
+- 🍔 [Сайт Stellar Burgers](https://stellarburgers.education-services.ru)
+- 🔧 [API-документация](https://code.s3.yandex.net/qa-automation-engineer/python-full/diploma/Api-Stellar_Burgers.pdf)
+
+## Структура проекта
+
+- **tests** — папка с UI автотестами
+  - `test_main_functions.py` — тесты основной функциональности (навигация, модальные окна, счетчики ингредиентов)
+  - `test_order_feed.py` — тесты страницы "Лента заказов" (счетчики, отображение заказов)
+- **pages** — папка с Page Object'ами
+  - `base_page.py` — базовый класс для работы с веб-элементами
+  - `main_page.py` — Page Object для главной страницы (Конструктор)
+  - `order_page.py` — Page Object для страницы "Лента заказов"
+  - `auth_page.py` — Page Object для страницы авторизации/регистрации
+- **locators** —  папка с локаторами элементов
+  - `main_page_locators.py` — локаторы для главной страницы
+  - `order_page_locators.py` — локаторы для страницы "Лента заказов"
+  - `auth_page_locators.py` — локаторы для страницы авторизации
+- **conftest.py** — фикстуры pytest (браузеры, создание/удаление пользователя через API)
+  - `driver` — фикстура для инициализации WebDriver (Chrome/Firefox)
+  - `create_and_delete_user` — фикстура, создающая временного пользователя через API и удаляющая его после теста
+  - `login_user` — фикстура для авторизации пользователя
+- **generators** — генераторы тестовых данных
+  - `generate_user_data()` — генерирует уникальные данные для регистрации пользователя
+- **urls.py** — URL и эндпоинты API
+- **requirements.txt** — зависимости
+- **allure-results** — папка с результатами Allure (генерируется при запуске)
+
+
+## <h>Инструкция по запуску:</h>
+
+### <h>1. Установите зависимости:</h>
+
+> pip install -r requirements.txt</h>
+
+### <h>2. Запустить все тесты и записать отчет:</h>
+
+> pytest --alluredir=./allure-results
+
+### <h>3. Посмотреть отчет по прогону html</h>
+
+> allure serve ./allure-results
+
+## Описание реализованных тестов
+
+### ✅ `test_key_functionality.py`
+
+#### `test_click_on_constructor_button_redirects_to_constructor_page`
+Проверяет переход на главную страницу (Конструктор) при клике на ссылку "Конструктор". 
+
+#### `test_click_on_feed_button_redirects_to_feed_page`
+Проверяет переход на страницу "Лента заказов" при клике на соответствующую ссылку.
+
+#### `test_click_on_ingredient_opens_modal_window` 
+Проверяет, что при клике на ингредиент открывается модальное окно с деталями.
+
+#### `test_close_modal_window_with_close_button` 
+Проверяет, что модальное окно с деталями ингредиента закрывается по клику на крестик.
+
+#### `test_ingredient_counter_increases_by_using_drag_and_drop` 
+Проверяет, что счетчик ингредиента увеличивается после его добавления в заказ методом drag-and-drop.
+
+---
+
+### ✅ `test_order_feed.py`
+
+#### `test_total_orders_counter_increases_after_creating_order`
+Проверяет, что счетчик "Выполнено за всё время" увеличивается после создания нового заказа.
+
+#### `test_today_orders_counter_increases_after_creating_order`
+Проверяет, что счетчик "Выполнено за сегодня" увеличивается после создания нового заказа.
+
+#### `test_order_number_appears_in_in_progress_section`
+Проверяет, что номер нового заказа появляется в разделе "В работе" на странице "Лента заказов".
